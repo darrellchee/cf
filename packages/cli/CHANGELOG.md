@@ -1,5 +1,55 @@
 # cf
 
+## 1.0.0-rc.8
+
+### Minor Changes
+
+- c72e06f: Add `cf durable-objects export`
+
+  Download a SQLite-backed Durable Object's database as a single SQLite file
+  without waking the object. Name the object as your code does, by Worker, class
+  and name, or pass `--id` for objects created with `newUniqueId()`.
+
+- 9f81826: Require approval before `cf deploy` replaces an active Worker traffic split with a 100% rollout. Confirm the replacement in a terminal or pass `--force` to deploy without prompting. Declining keeps the existing split and exits with a nonzero status. Dry runs remain offline and explain what a real deploy would change.
+- 6cd9fdb: Update the generated command surface for Cloudflare API schemas revision
+  `22fce94bb53c351fa398c0e1352409cb4e8b6160`.
+- d4c236d: Update the generated command surface for Cloudflare API schemas revision
+  `23b96e30941ce8affc503744ca9fc5170ef24ed1`.
+- 143eba5: Update the generated command surface for Cloudflare API schemas revision
+  `9533eb9d2f102c354b4e4546297678c0c7b807e7`.
+
+### Patch Changes
+
+- b719948: Remove unused `blake3-wasm` runtime dependency
+
+  `@cloudflare/deploy-helpers` switched to `@cloudflare/workers-utils/asset-hash`
+  (inlined `hash-wasm`), so `cf` no longer needs `blake3-wasm` at runtime or in
+  its bundle externals.
+
+- a0a6386: Update dependencies published from the Workers SDK repository:
+
+  - `@cloudflare/autoconfig`: `0.14.0` → `0.15.0`
+  - `@cloudflare/build-output-utils`: `1.0.0-rc.6` → `1.0.0-rc.7`
+  - `@cloudflare/cli-shared-helpers`: `0.4.0` → `0.4.1`
+  - `@cloudflare/codemods`: `0.11.0` → `0.11.1`
+  - `@cloudflare/config`: `1.0.0-rc.5` → `1.0.0-rc.6`
+  - `@cloudflare/containers-shared`: `0.28.1` → `0.28.2`
+  - `@cloudflare/deploy-helpers`: `0.32.0` → `0.32.1`
+  - `@cloudflare/runtime-types`: `0.1.36` → `0.1.37`
+  - `@cloudflare/workers-auth`: `0.19.1` → `0.19.2`
+  - `@cloudflare/workers-utils`: `0.59.0` → `0.60.0`
+  - `miniflare`: `5.20261127.1-beta` → `5.20261129.0-beta`
+
+- be0408a: Skip project files by default when deploying a static directory.
+
+  `cf deploy`, `cf previews deploy`, and `cf workers versions create` use the same ignore rules as a scaffolded project when given a directory without an `.assetsignore`. When those defaults skip assets, the CLI shows the rules and the number of skipped paths. Add your own `.assetsignore`, even an empty one, to replace the defaults. Set `DEBUG=1` to see individual skipped paths.
+
+  Rules such as `/functions`, `/_worker.js`, `/_routes.json`, `/package.json`, and `/tsconfig.json` are relative to the directory you pass. Use a custom `.assetsignore` if those names are intentional static content. If you need server-side code, omit the directory and use a delegated build instead.
+
+- da1c7d9: Scaffold missing TypeScript project files during setup
+
+  When setup generates `cloudflare.config.ts` for an existing project, it also creates a missing `package.json` or `tsconfig.json` and installs the required tooling. Existing scripts and compiler settings are preserved.
+
 ## 1.0.0-rc.7
 
 ### Minor Changes
